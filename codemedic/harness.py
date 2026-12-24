@@ -1,5 +1,6 @@
 """Run inside the execution boundary; write one bounded evidence record."""
 import contextlib
+from functools import lru_cache
 import io
 import json
 from pathlib import Path
@@ -7,6 +8,16 @@ import sys
 import unittest
 
 ROOT = Path.cwd().resolve()
+
+
+@lru_cache(maxsize=4096)
+def snapshot_filename(filename):
+    if not filename.lower().endswith(".py"):
+        return None
+    try:
+        return Path(filename).resolve().relative_to(ROOT).as_posix()
+    except (OSError, ValueError):
+        return None
 
 
 class Sink(io.TextIOBase):
@@ -21,12 +32,10 @@ class Result(unittest.TestResult):
         self.lines = set()
 
     def trace(self, frame, event, arg):
-        if event == "line":
-            filename = frame.f_code.co_filename
-            if filename.startswith(str(ROOT)):
-                path = Path(filename)
-                if path.is_relative_to(ROOT) and len(self.lines) < 12000:
-                    self.lines.add((path.relative_to(ROOT).as_posix(), frame.f_lineno))
+        if event == "line" and len(self.lines) < 12000:
+            filename = snapshot_filename(frame.f_code.co_filename)
+            if filename is not None:
+                self.lines.add((filename, frame.f_lineno))
         return self.trace
 
     def startTest(self, test):

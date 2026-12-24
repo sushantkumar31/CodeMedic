@@ -153,6 +153,6 @@ class WorkflowTests(unittest.TestCase):
             "test_main.py": b"from main import fits\ndef test_boundary():\n    assert fits(3, 3)\n",
         })
         report = repair(snapshot, Runner(trusted=True, framework="pytest"))
-        self.assertEqual(report["status"], "test-suite-plausible")
+        self.assertEqual(report["status"], "test-suite-plausible", report)
         self.assertIn("test_boundary", report["baseline"][0]["test"])
         self.assertEqual(report["ranking"][0]["path"], "main.py")
