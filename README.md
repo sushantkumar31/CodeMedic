@@ -6,6 +6,8 @@ CodeMedic reproduces Python test failures, ranks suspicious source lines, propos
 
 **Stable release:** [CodeMedic v1.0.0](https://github.com/sushantkumar31/CodeMedic/releases/tag/v1.0.0) · [Standalone ZIP](https://github.com/sushantkumar31/CodeMedic/releases/download/v1.0.0/CodeMedic-source.zip)
 
+**Live demo:** [codemedic.pages.dev](https://codemedic.pages.dev/)
+
 ## Start locally
 
 Use Python 3.12 or 3.13. Extract the standalone ZIP and open a terminal in the extracted CodeMedic folder.
