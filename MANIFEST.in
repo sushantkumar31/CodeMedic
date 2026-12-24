@@ -1,0 +1,5 @@
+include LICENSE README.md SECURITY.md Dockerfile.pytest .dockerignore .gitignore
+recursive-include docs *.md *.json *.png
+recursive-include tests *.py *.cjs
+recursive-include .github *.yml
+

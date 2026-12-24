@@ -64,4 +64,3 @@ The project includes eight original fixtures and 32 additional synthetic cases. 
 ## Deploy the recorded demo
 
 Configure Cloudflare Pages Git integration for CodeMedic only. Use main as the production branch, repository root as the root directory, `python3 -m codemedic build-demo dist/site` as the build command, and `dist/site` as the output directory. The demo uses precomputed fixture evidence and contains no live execution or patch application endpoints.
-
