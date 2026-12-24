@@ -72,6 +72,13 @@ async function main() {
     assert.equal(await evaluate("document.querySelector('#title').textContent"), 'Boolean');
     await evaluate("document.querySelector('#cases button[data-fixture=capacity]').click()");
 
+    assert.match(await evaluate("document.querySelector('#jobs').textContent"), /capacity|Capacity/);
+    await evaluate("document.querySelector('#run').click()");
+    await eventually(() => evaluate("!document.querySelector('#cancel').hidden"));
+    await evaluate("document.querySelector('#cancel').click()");
+    await eventually(() => evaluate("document.querySelector('#jobs').textContent.includes('cancelled')"));
+    await eventually(() => evaluate("!document.querySelector('#run').disabled"));
+
     if (process.env.CODEMEDIC_SCREENSHOTS) await mkdir(process.env.CODEMEDIC_SCREENSHOTS, { recursive: true });
     for (const [name, width, height] of [['desktop', 1440, 1000], ['tablet', 820, 1024], ['mobile', 390, 844]]) {
       await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });

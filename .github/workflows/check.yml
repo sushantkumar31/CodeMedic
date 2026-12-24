@@ -70,17 +70,48 @@ jobs:
           python-version: '3.12'
       - run: docker pull python:3.12-slim
       - run: docker build -f Dockerfile.pytest -t codemedic-pytest:3.12 .
-      - run: |
-          python - <<'PY'
-          from codemedic.engine import Runner, Snapshot, repair
-          from codemedic.fixtures import fixture
-          with fixture("capacity") as (snap, contract):
-              report = repair(snap, Runner(), contract=contract)
-          assert report["status"] == "independently-validated", report
-          snapshot = Snapshot({
-              "main.py": b"def fits(value, limit):\n    return value < limit\n",
-              "test_main.py": b"from main import fits\ndef test_boundary():\n    assert fits(3, 3)\n",
-          })
-          result = repair(snapshot, Runner(framework="pytest"))
-          assert result["status"] == "test-suite-plausible", result
-          PY
+      - run: python -m tests.docker_host
+  release-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==8.4.2 build==1.3.0
+      - run: python -m build
+      - run: python tests/release_assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            dist/CodeMedic-source.zip
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [routine, browser, isolated-run, release-assets]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: dist
+      - name: Publish verified v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create v1.0.0 --draft --title "CodeMedic v1.0.0" --target "$GITHUB_SHA" --generate-notes dist/*
+          gh release download v1.0.0 --dir downloaded
+          cmp dist/SHA256SUMS.txt downloaded/SHA256SUMS.txt
+          (cd downloaded && sha256sum -c SHA256SUMS.txt)
+          gh release edit v1.0.0 --draft=false --latest
