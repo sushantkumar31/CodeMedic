@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codemedic"
+version = "1.0.0"
+description = "Evidence-driven repair of supported Python failures"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+research = ["scikit-learn>=1.5,<2"]
+
+[project.scripts]
+codemedic = "codemedic.cli:main"
+
+[tool.setuptools]
+packages = ["codemedic"]
+
+[tool.setuptools.package-data]
+codemedic = ["*.html", "experiment.json"]
+
+

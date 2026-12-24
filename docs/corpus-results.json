@@ -1,0 +1,547 @@
+{
+  "cases": [
+    {
+      "name": "inventory_remaining",
+      "family": "arithmetic",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.891,
+      "candidates": 2,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 1
+    },
+    {
+      "name": "turns_in_cycle",
+      "family": "modular",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.313,
+      "candidates": 6,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 2
+    },
+    {
+      "name": "batch_count",
+      "family": "arithmetic",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.781,
+      "candidates": 8,
+      "plausible": 2,
+      "independent": 1,
+      "regressions": 2
+    },
+    {
+      "name": "word_quota",
+      "family": "boundary",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 2,
+      "seconds": 1.265,
+      "candidates": 4,
+      "plausible": 2,
+      "independent": 1,
+      "regressions": 2
+    },
+    {
+      "name": "minimum_stock",
+      "family": "boundary",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.032,
+      "candidates": 3,
+      "plausible": 2,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "expiry_instant",
+      "family": "comparison",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.015,
+      "candidates": 3,
+      "plausible": 2,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "named_user",
+      "family": "comparison",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.782,
+      "candidates": 1,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "review_access",
+      "family": "boolean",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.75,
+      "candidates": 1,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "fallback_contact",
+      "family": "boolean",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.64,
+      "candidates": 1,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "latest_score",
+      "family": "indexing",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.828,
+      "candidates": 3,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "first_column",
+      "family": "indexing",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.844,
+      "candidates": 2,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "after_header",
+      "family": "collection",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.0,
+      "candidates": 3,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "trim_sentinel",
+      "family": "collection",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.656,
+      "candidates": 1,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "nonempty_buckets",
+      "family": "collection",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.938,
+      "candidates": 3,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "ladder_steps",
+      "family": "off-by-one",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 3,
+      "seconds": 0.765,
+      "candidates": 2,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "tax_surcharge",
+      "family": "arithmetic",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.344,
+      "candidates": 5,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "refund_label",
+      "family": "return",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.219,
+      "candidates": 3,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 2
+    },
+    {
+      "name": "buffer_start",
+      "family": "indexing",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.469,
+      "candidates": 6,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "ratio_guard",
+      "family": "comparison",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 0.984,
+      "candidates": 2,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "quota_position",
+      "family": "off-by-one",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.125,
+      "candidates": 2,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 0
+    },
+    {
+      "name": "repeated_email",
+      "family": "variable",
+      "expected": "unsupported",
+      "status": "abstained",
+      "rank": 3,
+      "seconds": 0.688,
+      "candidates": 1,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 1
+    },
+    {
+      "name": "prefix_parse",
+      "family": "unsupported",
+      "expected": "repairable",
+      "status": "independently-validated",
+      "rank": 1,
+      "seconds": 1.203,
+      "candidates": 3,
+      "plausible": 1,
+      "independent": 1,
+      "regressions": 2
+    },
+    {
+      "name": "unnamed_status",
+      "family": "return",
+      "expected": "unsupported",
+      "status": "abstained",
+      "rank": 1,
+      "seconds": 0.578,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "remove_duplicates",
+      "family": "unsupported",
+      "expected": "unsupported",
+      "status": "abstained",
+      "rank": 1,
+      "seconds": 0.594,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "sort_last_first",
+      "family": "unsupported",
+      "expected": "unsupported",
+      "status": "abstained",
+      "rank": 1,
+      "seconds": 0.5,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "agreed_boundary",
+      "family": "ambiguous",
+      "expected": "ambiguous",
+      "status": "test-suite-plausible",
+      "rank": 1,
+      "seconds": 0.906,
+      "candidates": 4,
+      "plausible": 3,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "ambiguous_rebate",
+      "family": "ambiguous",
+      "expected": "ambiguous",
+      "status": "test-suite-plausible",
+      "rank": 1,
+      "seconds": 0.765,
+      "candidates": 2,
+      "plausible": 2,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "normalize_labels",
+      "family": "clean",
+      "expected": "clean",
+      "status": "no-failure",
+      "rank": null,
+      "seconds": null,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "median_pair",
+      "family": "clean",
+      "expected": "clean",
+      "status": "no-failure",
+      "rank": null,
+      "seconds": null,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "matching_lengths",
+      "family": "clean",
+      "expected": "clean",
+      "status": "no-failure",
+      "rank": null,
+      "seconds": null,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "active_names",
+      "family": "clean",
+      "expected": "clean",
+      "status": "no-failure",
+      "rank": null,
+      "seconds": null,
+      "candidates": 0,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 0
+    },
+    {
+      "name": "parse_file_extension",
+      "family": "unsupported",
+      "expected": "unsupported",
+      "status": "abstained",
+      "rank": 1,
+      "seconds": 0.734,
+      "candidates": 2,
+      "plausible": 0,
+      "independent": 0,
+      "regressions": 1
+    }
+  ],
+  "ranker_comparison": {
+    "split": {
+      "training": [
+        "inventory_remaining",
+        "batch_count",
+        "word_quota",
+        "minimum_stock",
+        "after_header",
+        "trim_sentinel",
+        "nonempty_buckets",
+        "tax_surcharge",
+        "refund_label",
+        "prefix_parse",
+        "unnamed_status",
+        "remove_duplicates",
+        "sort_last_first",
+        "parse_file_extension"
+      ],
+      "validation": [
+        "expiry_instant",
+        "named_user",
+        "ladder_steps",
+        "ratio_guard",
+        "quota_position"
+      ],
+      "held_out": [
+        "turns_in_cycle",
+        "review_access",
+        "fallback_contact",
+        "latest_score",
+        "first_column",
+        "buffer_start",
+        "repeated_email",
+        "agreed_boundary",
+        "ambiguous_rebate"
+      ]
+    },
+    "models": {
+      "stack": {
+        "validation": {
+          "top_1": 0.6,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8
+        },
+        "held_out": {
+          "top_1": 0.5555555555555556,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.7592592592592593
+        }
+      },
+      "ochiai": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      },
+      "tarantula": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      },
+      "frequency": {
+        "validation": {
+          "top_1": 0.6,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8
+        },
+        "held_out": {
+          "top_1": 0.5555555555555556,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.7592592592592593
+        }
+      },
+      "score": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      },
+      "LogisticRegression": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      },
+      "DecisionTreeClassifier": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      },
+      "RandomForestClassifier": {
+        "validation": {
+          "top_1": 0.8,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.8666666666666667
+        },
+        "held_out": {
+          "top_1": 0.8888888888888888,
+          "top_3": 1.0,
+          "top_5": 1.0,
+          "mrr": 0.9259259259259259
+        }
+      }
+    },
+    "operational_ranker": "score"
+  },
+  "localization": {
+    "top_1": 0.8928571428571429,
+    "top_3": 1.0,
+    "top_5": 1.0,
+    "mrr": 0.9345238095238095
+  }
+}
