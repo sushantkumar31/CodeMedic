@@ -79,6 +79,8 @@ class Result(unittest.TestResult):
 
 def pytest_records(result):
     import os
+    from tempfile import TemporaryDirectory
+
     import pytest
 
     os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
@@ -121,8 +123,16 @@ def pytest_records(result):
             result.records.append(dict(test=report.nodeid, status=status, message=message,
                                        frames=frames, lines=sorted(result.lines)))
 
-    code = pytest.main(["-q", "-c", os.devnull, "-p", "no:cacheprovider", "--import-mode=prepend"],
-                       plugins=[Recorder()])
+    # Pytest expects a readable configuration path. Windows NUL is a device,
+    # and does not behave like a configuration file.
+    with TemporaryDirectory(prefix="codemedic-pytest-") as directory:
+        config = Path(directory) / "pytest.ini"
+        config.write_text("[pytest]\n", encoding="utf-8")
+        code = pytest.main(
+            ["-q", "-c", str(config), "--rootdir", str(ROOT), "-p", "no:cacheprovider",
+             "--import-mode=prepend"],
+            plugins=[Recorder()],
+        )
     if code not in (pytest.ExitCode.OK, pytest.ExitCode.TESTS_FAILED):
         result.records[:] = [dict(test="pytest collection", status="unsupported",
                                   message=f"pytest exit status {int(code)}", frames=[], lines=[])]
